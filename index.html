@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Lost & Found</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="topbar">
+    <a class="brand" href="#home">
+      <span class="brand-mark">LF</span>
+      <span>Campus Lost &amp; Found</span>
+    </a>
+
+    <nav>
+      <button class="nav-btn active" data-view="home">Home</button>
+      <button class="nav-btn" data-view="browse">Browse Items</button>
+      <button class="nav-btn" data-view="report">Report Item</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HOME PAGE -->
+    <section id="home" class="view active-view">
+      <div class="hero">
+        <p class="eyebrow">A simple campus community tool</p>
+
+        <h1>Lost something?<br>Found something?</h1>
+
+        <p class="hero-copy">
+          Help items find their way back to their owners.
+          Choose what happened to your item to get started.
+        </p>
+
+        <div class="choice-grid">
+
+          <button class="choice-card lost-choice"
+                  data-report-type="Lost">
+            <span class="choice-icon">⌕</span>
+            <span class="choice-title">I lost an item</span>
+            <span class="choice-help">Post what you are looking for</span>
+            <span class="choice-arrow">→</span>
+          </button>
+
+          <button class="choice-card found-choice"
+                  data-report-type="Found">
+            <span class="choice-icon">✓</span>
+            <span class="choice-title">I found an item</span>
+            <span class="choice-help">Help someone reclaim it</span>
+            <span class="choice-arrow">→</span>
+          </button>
+
+        </div>
+      </div>
+
+      <div class="home-bottom">
+        <div>
+          <h2>Recently reported</h2>
+          <p>Browse recent lost and found posts.</p>
+        </div>
+
+        <button class="text-button" data-open="browse">
+          See all items →
+        </button>
+      </div>
+
+      <div id="recent-list" class="item-grid"></div>
+    </section>
+
+
+    <!-- REPORT PAGE -->
+    <section id="report" class="view">
+
+      <div class="page-heading">
+        <p class="eyebrow">Quick report</p>
+        <h1>Report an item</h1>
+        <p>Only a few details are needed to post.</p>
+      </div>
+
+      <form id="report-form" class="form-card">
+
+        <!-- Lost / Found Selection -->
+        <div class="type-switch">
+          <button type="button"
+                  class="type-option selected"
+                  data-type="Lost">
+            I lost it
+          </button>
+
+          <button type="button"
+                  class="type-option"
+                  data-type="Found">
+            I found it
+          </button>
+        </div>
+
+        <p id="type-note" class="type-note">
+          Post details about an item you are trying to find.
+        </p>
+
+        <!-- Essential Form Fields -->
+        <div class="form-grid">
+
+          <label>
+            Item name <span class="required">*</span>
+            <input name="title"
+                   placeholder="e.g. Black water bottle"
+                   required
+                   maxlength="60">
+          </label>
+
+          <label>
+            Category <span class="required">*</span>
+            <select name="category" required>
+              <option value="">Choose category</option>
+              <option>Electronics</option>
+              <option>Stationery</option>
+              <option>Clothing</option>
+              <option>Accessories</option>
+              <option>Water bottle</option>
+              <option>Other</option>
+            </select>
+          </label>
+
+          <label>
+            Campus location <span class="required">*</span>
+            <input name="location"
+                   placeholder="e.g. Library, Block 32"
+                   required
+                   maxlength="60">
+          </label>
+
+          <label>
+            Date <span class="required">*</span>
+            <input name="date" type="date" required>
+          </label>
+
+          <label class="full-width">
+            Contact method <span class="required">*</span>
+            <input name="contact"
+                   placeholder="Email or phone number"
+                   required
+                   maxlength="80">
+          </label>
+
+          <label class="full-width">
+            Extra details <span class="optional">(optional)</span>
+            <textarea name="details"
+                      rows="2"
+                      placeholder="Colour, brand, or any helpful detail"
+                      maxlength="240"></textarea>
+          </label>
+
+        </div>
+
+        <div class="form-actions">
+          <button type="button"
+                  class="secondary-button"
+                  data-open="home">
+            Cancel
+          </button>
+
+          <button type="submit" class="primary-button">
+            Post Report
+          </button>
+        </div>
+
+        <p class="small-note">
+          Avoid sharing sensitive information publicly.
+          Arrange collection in a safe campus location.
+        </p>
+
+      </form>
+    </section>
+
+
+    <!-- BROWSE PAGE -->
+    <section id="browse" class="view">
+
+      <div class="page-heading browse-heading">
+        <div>
+          <p class="eyebrow">Item listings</p>
+          <h1>Browse reports</h1>
+          <p>Use filters to narrow down the list.</p>
+        </div>
+
+        <button class="primary-button" data-open="report">
+          + Report Item
+        </button>
+      </div>
+
+      <!-- Search and Filters -->
+      <div class="filter-panel">
+
+        <label class="search-label">
+          Search keywords
+          <input id="search-input"
+                 type="search"
+                 placeholder="Item name, details, or location">
+        </label>
+
+        <label>
+          Type
+          <select id="type-filter">
+            <option value="All">All reports</option>
+            <option value="Lost">Lost items</option>
+            <option value="Found">Found items</option>
+          </select>
+        </label>
+
+        <label>
+          Category
+          <select id="category-filter">
+            <option value="All">All categories</option>
+            <option>Electronics</option>
+            <option>Stationery</option>
+            <option>Clothing</option>
+            <option>Accessories</option>
+            <option>Water bottle</option>
+            <option>Other</option>
+          </select>
+        </label>
+
+        <button id="clear-filters"
+                class="secondary-button clear-button">
+          Clear Filters
+        </button>
+
+      </div>
+
+      <p id="results-count" class="results-count"></p>
+
+      <div id="listing-grid" class="item-grid"></div>
+
+      <!-- No Results -->
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-icon">⌕</div>
+        <h3>No matching items</h3>
+        <p>Try changing your search or clearing the filters.</p>
+
+        <button class="secondary-button" id="empty-clear">
+          Clear Filters
+        </button>
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ITEM DETAILS POPUP -->
+  <dialog id="item-dialog" class="item-dialog">
+    <div class="dialog-content">
+
+      <button id="dialog-close"
+              class="dialog-close"
+              aria-label="Close">
+        ×
+      </button>
+
+      <div id="dialog-body"></div>
+
+    </div>
+  </dialog>
+
+
+  <!-- Notification -->
+  <div id="toast" class="toast" role="status"></div>
+
+
+  <!-- Footer -->
+  <footer>
+    <span>Campus Lost &amp; Found Prototype</span>
+    <span>Demo data is stored in this browser.</span>
+  </footer>
+
+  <script src="script1.js"></script>
+</body>
+</html>
